@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Төрсөн өдрийн мэнд!</title>
+<style>
+  body { margin:0; min-height:100vh; font-family:sans-serif; text-align:center;
+         background:linear-gradient(160deg,#ffd6e7,#d9ccff); color:#4a2347; overflow-x:hidden; }
+  main { max-width:420px; margin:auto; padding:32px 16px; }
+  button { font-size:20px; padding:14px 28px; border:0; border-radius:30px;
+           background:#e0447c; color:#fff; margin-top:30vh; }
+  #content { display:none; }
+  img { width:100%; border-radius:16px; margin:10px 0; box-shadow:0 6px 18px #0003; }
+  .msg { background:#fffc; border-radius:16px; padding:20px; line-height:1.7;
+         white-space:pre-line; font-size:17px; }
+  .heart { position:fixed; top:-40px; animation:fall linear forwards; pointer-events:none; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+<main>
+  <button id="open">🎁 Бэлгээ нээх</button>
+  <div id="content">
+    <h1 id="title"></h1>
+    <div id="photos"></div>
+    <p class="msg" id="message"></p>
+  </div>
+</main>
+<script>
+// ===== ЗӨВХӨН ЭНЭ ХЭСГИЙГ ӨӨРЧИЛНӨ =====
+const NAME = "Найз минь";
+const MESSAGE = `Төрсөн өдрийн мэнд хүргэе! 🎉
+Чам шиг найзтай болсондоо үнэхээр баяртай байдаг.
+Эрүүл энх, аз жаргал, амжилт хүсье.
+Мөрөөдөл бүхэн чинь биелэх болтугай! 💖`;
+const PHOTOS = ["photo1.jpg", "photo2.jpg", "photo3.jpg"];
+// =========================================
+
+document.getElementById("title").textContent = "🎂 " + NAME + " 🎂";
+document.getElementById("message").textContent = MESSAGE;
+PHOTOS.forEach(src => {
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = "Дурсамж зураг";
+  img.onerror = () => img.remove();
+  document.getElementById("photos").appendChild(img);
+});
+
+document.getElementById("open").onclick = e => {
+  e.target.style.display = "none";
+  document.getElementById("content").style.display = "block";
+  setInterval(() => {
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = ["💖","🎈","✨","🎉"][Math.floor(Math.random()*4)];
+    h.style.left = Math.random()*95 + "vw";
+    h.style.fontSize = 16 + Math.random()*20 + "px";
+    h.style.animationDuration = 3 + Math.random()*3 + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }, 300);
+};
+</script>
+</body>
+</html>
